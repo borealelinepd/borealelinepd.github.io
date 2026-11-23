@@ -29,6 +29,14 @@ a.app img{width:56px;height:56px;border-radius:12px;flex:none;background:#fff;bo
 a.app b{display:block;font-size:18px}
 a.app span{color:var(--mute);font-size:14px}
 a.app .go{margin-left:auto;font-size:26px;color:var(--gold);flex:none}
+.install{background:light-dark(#fff6e0,#2a2312);border:1px solid var(--gold);border-radius:14px;padding:14px;margin:0 0 6px;font-size:15px}
+.install .ibar{display:flex;gap:10px;margin-top:12px}
+.b{font:600 16px system-ui,sans-serif;min-height:46px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.b.p{background:var(--navy);border-color:var(--navy);color:#fff}
+.steps{margin-top:10px}.steps ol{margin:6px 0 0 20px;padding:0}.steps li{margin:4px 0}.steps p{margin:8px 0 0;color:var(--mute);font-size:13px}
+.steps h4{margin:10px 0 2px;font-size:14px}
+.tabs{display:flex;gap:6px;margin-bottom:6px}.tab{font:600 14px system-ui,sans-serif;min-height:38px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .tip{margin-top:26px;font-size:14px;color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:12px 14px}
 .tip b{color:var(--ink)}
 </style>
@@ -38,15 +46,46 @@ a.app .go{margin-left:auto;font-size:26px;color:var(--gold);flex:none}
   <div class="brand"><img src="logo.png" alt="Boreal E-line Pump Down"><div><h1>Field apps</h1><p>Boreal E-line Pump Down</p></div></div>
 </header>
 <main>
+  <div class="install" id="install" hidden>
+    <div><b>Add Boreal Apps to your home screen</b> so every app opens from one icon and works with no signal.</div>
+    <div class="steps" id="installSteps" hidden></div>
+    <div class="ibar">
+      <button class="b p" id="installGo" type="button">Show me how</button>
+      <button class="b" id="installHide" type="button">Hide</button>
+    </div>
+  </div>
   <h2>Apps</h2>
   <div class="apps">
     <a class="app" href="/bha-builder/"><img src="/bha-builder/icon-192.png" alt=""><div><b>BHA Builder</b><span>Tool string length, offsets and one-page PDF</span></div><span class="go">›</span></a>
     <a class="app" href="/trailer-supplies/"><img src="/trailer-supplies/icon-192.png" alt=""><div><b>Trailer Supplies</b><span>Request restock items for the trailer</span></div><span class="go">›</span></a>
     <a class="app" href="/timesheet/"><img src="/timesheet/icon-192.png" alt=""><div><b>Timesheet</b><span>Log your hours</span></div><span class="go">›</span></a>
   </div>
-  <div class="tip"><b>Install once:</b> open this page in your phone's browser, then choose <b>Add to Home Screen</b> (Safari: Share button; Chrome: ⋮ menu). Open each app once with signal so it also works offline.</div>
+  <div class="tip">Open each app once with signal so it also works offline.</div>
 </main>
 <script>
+{
+const $=id=>document.getElementById(id);
+let deferredInstall=null;const KEY='hub-install-hidden';
+const isStandalone=()=>(matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+function phoneType(){const ua=navigator.userAgent||'';if(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1))return 'ios';if(/Android/i.test(ua))return 'android';return ''}
+const IOS='<ol><li>Open this page in <b>Safari</b>. If you opened the link from inside another app, open it in Safari first.</li><li>Tap the <b>Share</b> button, the square with an arrow pointing up. It is at the bottom of the screen, or behind the three dots on some iPhones.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b> at the top right.</li></ol><p>Chrome on an iPhone can also add a shortcut, but it may open as a normal web page instead of full screen. Safari works best.</p>';
+const ANDROID='<h4>Chrome</h4><ol><li>Tap the <b>menu</b> (three dots, top right).</li><li>Tap <b>Install app</b>. If you do not see it, tap <b>Add to Home screen</b>.</li><li>Tap <b>Install</b> or <b>Add</b>.</li></ol><h4>Samsung Internet</h4><ol><li>Tap the <b>menu</b> (three lines, bottom right).</li><li>Tap <b>Add page to</b>, then <b>Home screen</b>, then <b>Add</b>.</li></ol><p>The icon opens in the same browser you used to add it.</p>';
+function setupInstall(){
+  const force=/[?&]install(=|&|$)/.test(location.search); // add ?install to preview the box on any device
+  const pf=phoneType();
+  if(!force){if(!pf||isStandalone())return;try{const t=+localStorage.getItem(KEY)||0;if(t&&Date.now()-t<30*864e5)return}catch(e){}}
+  const box=$('install'),steps=$('installSteps'),go=$('installGo');let which=pf||'ios';
+  const draw=()=>{steps.innerHTML='<div class="tabs"><button type="button" class="tab'+(which==='ios'?' on':'')+'" data-t="ios">iPhone</button><button type="button" class="tab'+(which==='android'?' on':'')+'" data-t="android">Android</button></div>'+(which==='ios'?IOS:ANDROID)};
+  draw();steps.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){which=b.dataset.t;draw()}});
+  if(deferredInstall)go.textContent='Install';
+  go.onclick=()=>{if(deferredInstall){deferredInstall.prompt();deferredInstall.userChoice.then(()=>{deferredInstall=null;box.hidden=true}).catch(()=>{});return}steps.hidden=!steps.hidden};
+  $('installHide').onclick=()=>{try{localStorage.setItem(KEY,String(Date.now()))}catch(e){}box.hidden=true};
+  if(force)steps.hidden=false;box.hidden=false;
+}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;const g=$('installGo');if(g)g.textContent='Install'});
+addEventListener('appinstalled',()=>{$('install').hidden=true});
+setupInstall();
+}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(()=>{});
 </script>
 </body>
