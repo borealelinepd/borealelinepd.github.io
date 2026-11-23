@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boreal Field Apps</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f1b3d">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Boreal Apps">
+<style>
+/* Hub for Boreal E-line Pump Down field tools: one home-screen icon, a big button per app. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f6,#12151a);--card:light-dark(#fff,#1d2128);--ink:light-dark(#13171c,#eef0f3);--mute:light-dark(#5b646d,#9aa4ae);--line:light-dark(#dde1e5,#323840);--navy:#0f1b3d;--gold:#e2a21a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--navy);color:#fff;padding:18px max(5vw,18px) 22px;padding-top:max(18px,env(safe-area-inset-top))}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{height:54px;width:auto;background:#fff;border-radius:8px;padding:4px}
+h1{margin:0;font-size:24px;line-height:1.1}
+header p{margin:6px 0 0;color:#c9d1e6;font-size:14px}
+main{max-width:640px;margin:0 auto;padding:20px max(4vw,14px) 40px}
+h2{font-size:14px;color:var(--mute);font-weight:600;margin:22px 4px 10px}
+.apps{display:grid;gap:12px}
+a.app{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;color:inherit;text-decoration:none;min-height:84px}
+a.app:active{transform:scale(.99)}
+a.app:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+a.app img{width:56px;height:56px;border-radius:12px;flex:none;background:#fff;border:1px solid var(--line);object-fit:contain}
+a.app b{display:block;font-size:18px}
+a.app span{color:var(--mute);font-size:14px}
+a.app .go{margin-left:auto;font-size:26px;color:var(--gold);flex:none}
+.tip{margin-top:26px;font-size:14px;color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:12px 14px}
+.tip b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="logo.png" alt="Boreal E-line Pump Down"><div><h1>Field apps</h1><p>Boreal E-line Pump Down</p></div></div>
+</header>
+<main>
+  <h2>Apps</h2>
+  <div class="apps">
+    <a class="app" href="/bha-builder/"><img src="/bha-builder/icon-192.png" alt=""><div><b>BHA Builder</b><span>Tool string length, offsets and one-page PDF</span></div><span class="go">›</span></a>
+    <a class="app" href="/trailer-supplies/"><img src="/trailer-supplies/icon-192.png" alt=""><div><b>Trailer Supplies</b><span>Request restock items for the trailer</span></div><span class="go">›</span></a>
+    <a class="app" href="/timesheet/"><img src="/timesheet/icon-192.png" alt=""><div><b>Timesheet</b><span>Log your hours</span></div><span class="go">›</span></a>
+  </div>
+  <div class="tip"><b>Install once:</b> open this page in your phone's browser, then choose <b>Add to Home Screen</b> (Safari: Share button; Chrome: ⋮ menu). Open each app once with signal so it also works offline.</div>
+</main>
+<script>
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(()=>{});
+</script>
+</body>
+</html>
