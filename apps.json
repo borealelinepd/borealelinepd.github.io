@@ -1,0 +1,39 @@
+{
+  "apps": [
+    {
+      "name": "BHA Builder",
+      "about": "Tool string length, offsets and one-page PDF",
+      "url": "https://bha.borealpd.com/",
+      "icon": "icons/bha-builder.png",
+      "ready": true
+    },
+    {
+      "name": "Issue Reports",
+      "about": "Report and track equipment issues",
+      "url": "https://issues.borealpd.com/",
+      "icon": "icons/issues.png",
+      "ready": true
+    },
+    {
+      "name": "Whiteboard",
+      "about": "Run counter, stage counts and shift notes",
+      "url": "https://borealelinepd.github.io/Whiteboard/",
+      "icon": "",
+      "ready": false
+    },
+    {
+      "name": "Trailer Supplies",
+      "about": "Request restock items for the trailer",
+      "url": "https://borealelinepd.github.io/trailer-supplies/",
+      "icon": "",
+      "ready": false
+    },
+    {
+      "name": "PJHA",
+      "about": "Pre-job hazard assessment and safety meeting",
+      "url": "https://borealelinepd.github.io/pjha/",
+      "icon": "",
+      "ready": false
+    }
+  ]
+}

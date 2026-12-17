@@ -1,0 +1,12 @@
+// Cloudflare settings for the hub. Cloudflare reads this on every push to the branch it builds from.
+{
+  "name": "boreal-hub",
+  "compatibility_date": "2026-12-01",
+  // The hub is plain files, so there is no Worker code: Cloudflare just serves this folder.
+  // Files listed in .assetsignore (this file, the README) are not published.
+  // html_handling "none" keeps addresses exactly as on GitHub Pages (help.html stays help.html);
+  // _redirects then serves index.html for the bare address.
+  "assets": { "directory": "./", "html_handling": "none" },
+  // Test address while we try it out. At the switch this becomes borealpd.com.
+  "routes": [{ "pattern": "hub-test.borealpd.com", "custom_domain": true }]
+}
