@@ -14,7 +14,7 @@ If you add a brand new app with its own icon, put the icon in `icons/`, add it t
 
 ## Where it is published
 Cloudflare (Workers & Pages, Worker `boreal-hub`) builds this repo on every push. Settings are in `wrangler.jsonc`.
-- Test address: hub-test.borealpd.com (branch `cloudflare`)
+- Test address: hub-test.borealpd.com (Worker production branch set to `cloudflare` on Dec 17)
 - Live address after the switch: borealpd.com
 
 | App | Address | Repo |
