@@ -15,6 +15,13 @@
       "ready": true
     },
     {
+      "name": "Equipment Certs",
+      "about": "Look up equipment certs by serial number or QR label",
+      "url": "https://certs.borealpd.com/",
+      "icon": "icons/certs.png",
+      "ready": true
+    },
+    {
       "name": "Whiteboard",
       "about": "Run counter, stage counts and shift notes",
       "url": "https://borealelinepd.github.io/Whiteboard/",

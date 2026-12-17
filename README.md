@@ -10,7 +10,7 @@ The list lives in `apps.json`. Each app has a `"ready"` line:
 To add an app later, change its `false` to `true` and save. Cloudflare publishes the change by itself a minute or two later.
 To check the hidden ones, open the hub with `?all` on the end of the address (they show greyed out as "Not ready").
 
-If you add a brand new app with its own icon, put the icon in `icons/`, add it to `OWN` in `sw.js`, and bump `CACHE` (e.g. `hub-v8`).
+If you add a brand new app with its own icon, put the icon in `icons/`, add it to `OWN` in `sw.js`, and bump `CACHE` (e.g. `hub-v9`).
 
 ## Where it is published
 Cloudflare (Workers & Pages, Worker `boreal-hub`) builds this repo on every push to `main`. Settings are in `wrangler.jsonc`.
@@ -26,4 +26,5 @@ use from the old icon). Remove `"oldHub": true` once no one needs it there.
 | --- | --- | --- |
 | BHA Builder | bha.borealpd.com | bha-builder |
 | Issue Reports | issues.borealpd.com | issue-reports |
+| Equipment Certs | certs.borealpd.com (GitHub Pages; address is etched on labels, keep it) | pd-certs |
 | Trailer Supplies | borealelinepd.github.io/trailer-supplies (old hub only for now) | trailer-supplies |
