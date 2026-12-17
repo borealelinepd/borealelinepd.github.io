@@ -7,6 +7,9 @@
   // html_handling "none" keeps addresses exactly as on GitHub Pages (help.html stays help.html);
   // _redirects then serves index.html for the bare address.
   "assets": { "directory": "./", "html_handling": "none" },
-  // Test address while we try it out. At the switch this becomes borealpd.com.
-  "routes": [{ "pattern": "hub-test.borealpd.com", "custom_domain": true }]
+  // The live hub is borealpd.com. hub-test.borealpd.com stays as a second address for trying changes.
+  "routes": [
+    { "pattern": "borealpd.com", "custom_domain": true },
+    { "pattern": "hub-test.borealpd.com", "custom_domain": true }
+  ]
 }

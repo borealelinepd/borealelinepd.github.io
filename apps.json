@@ -25,8 +25,9 @@
       "name": "Trailer Supplies",
       "about": "Request restock items for the trailer",
       "url": "https://borealelinepd.github.io/trailer-supplies/",
-      "icon": "",
-      "ready": false
+      "icon": "icons/trailer-supplies.png",
+      "ready": false,
+      "oldHub": true
     },
     {
       "name": "PJHA",
