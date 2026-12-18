@@ -120,5 +120,8 @@ setupInstall();
 }
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(()=>{});
 </script>
+<!-- One sign-in for every borealpd.com app (boreal-signin.js). test: true shows TEST COPY in the bar. -->
+<script>window.BOREAL_SIGNIN={signinPage:'/signin/',test:/(^|\.)test\.borealpd\.com$/i.test(location.hostname)}</script>
+<script src="/boreal-signin.js"></script>
 </body>
 </html>

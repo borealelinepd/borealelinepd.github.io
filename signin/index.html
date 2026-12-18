@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · Boreal Field Apps</title>
+<meta name="theme-color" content="#0f1b3d">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<style>
+/* Sign-in page for every borealpd.com app (version 1.0). Apps send people here with ?back=<their address>. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f6,#12151a);--card:light-dark(#fff,#1d2128);--ink:light-dark(#13171c,#eef0f3);--mute:light-dark(#5b646d,#9aa4ae);--line:light-dark(#dde1e5,#323840);--navy:#0f1b3d;--gold:#e2a21a;--bad:light-dark(#b3261e,#ff8a80);--good:light-dark(#1b6e2d,#8fd19e)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--navy);color:#fff;padding:18px max(5vw,18px) 22px;padding-top:max(18px,env(safe-area-inset-top))}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{height:54px;width:auto;background:#fff;border-radius:8px;padding:4px}
+h1{margin:0;font-size:24px;line-height:1.1}
+header p{margin:6px 0 0;color:#c9d1e6;font-size:14px}
+main{max-width:440px;margin:0 auto;padding:20px max(4vw,14px) 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+h2{margin:0 0 12px;font-size:20px}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+input{width:100%;font:17px system-ui,sans-serif;min-height:48px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus{outline:3px solid var(--gold);outline-offset:1px}
+.b{font:600 17px system-ui,sans-serif;min-height:50px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%;margin-top:16px}
+.b.p{background:var(--navy);border-color:var(--navy);color:#fff}
+.b:disabled{opacity:.6}
+.link{background:none;border:0;color:light-dark(#1f4fbf,#8fb4ff);font:600 15px system-ui,sans-serif;padding:12px 0 0;text-decoration:underline;cursor:pointer}
+.show{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--mute)}.show input{width:auto;min-height:0}
+.msg{margin-top:12px;font-size:15px}.msg.bad{color:var(--bad)}.msg.good{color:var(--good)}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+.test{background:#ffd84d;color:#13171c;text-align:center;font:600 13px system-ui,sans-serif;padding:4px}
+</style>
+</head>
+<body>
+<div class="test" id="testBar" hidden>TEST COPY</div>
+<header>
+  <div class="brand"><img src="../logo.png" alt="Boreal E-line Pump Down"><div><h1>Field apps</h1><p>Boreal E-line Pump Down</p></div></div>
+</header>
+<main>
+  <!-- Sign in -->
+  <form class="card" id="vSignin" hidden>
+    <h2>Sign in</h2>
+    <label for="email">Work email</label>
+    <input id="email" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" required>
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <label class="show"><input type="checkbox" data-show="pw"> Show password</label>
+    <button class="b p" type="submit">Sign in</button>
+    <div class="msg" id="signinMsg" role="status"></div>
+    <button class="link" type="button" id="toLink">First time or forgot your password?</button>
+    <p class="note">One sign-in opens every Boreal app on this phone. Unit phones sign in with the unit email.</p>
+  </form>
+
+  <!-- Ask for a set-password link -->
+  <form class="card" id="vLink" hidden>
+    <h2>Set your password</h2>
+    <p style="margin:0">Enter your work email. We'll email you a link to set your password. Unit phones use the unit email.</p>
+    <label for="email2">Work email</label>
+    <input id="email2" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" required>
+    <button class="b p" type="submit">Email me a link</button>
+    <div class="msg" id="linkMsg" role="status"></div>
+    <button class="link" type="button" id="backToSignin">Back to sign in</button>
+  </form>
+
+  <!-- Set the password from the emailed link -->
+  <form class="card" id="vSet" hidden>
+    <h2>Choose your password</h2>
+    <label for="new1">New password (at least 8 characters)</label>
+    <input id="new1" type="password" autocomplete="new-password" minlength="8" required>
+    <label for="new2">Type it again</label>
+    <input id="new2" type="password" autocomplete="new-password" minlength="8" required>
+    <label class="show"><input type="checkbox" data-show="new1,new2"> Show password</label>
+    <button class="b p" type="submit">Save and sign in</button>
+    <div class="msg" id="setMsg" role="status"></div>
+    <button class="link" type="button" id="newLink" hidden>Email me a new link</button>
+  </form>
+
+  <!-- Signed in -->
+  <div class="card" id="vDone" hidden>
+    <h2 id="doneTitle">You're signed in</h2>
+    <p style="margin:0" id="doneText"></p>
+    <a class="b p" id="goBack" href="/" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Open the apps</a>
+    <button class="b" type="button" id="signOut">Sign out on this phone</button>
+    <p class="note" id="iosNote" hidden>Using a home screen icon? Open it and sign in there once with this password too. iPhones keep each icon's sign-in separate.</p>
+  </div>
+</main>
+<script>
+{
+const API='https://api.borealpd.com';
+const $=id=>document.getElementById(id);
+const views=['vSignin','vLink','vSet','vDone'];
+const show=v=>views.forEach(x=>$(x).hidden=x!==v);
+const q=new URLSearchParams(location.search);
+const isTest=/(^|\.)test\.borealpd\.com$|-test\.borealpd\.com$/i.test(location.hostname);
+if(isTest)$('testBar').hidden=false;
+
+// Where to go afterwards: only a borealpd.com address, else the hub.
+let back=q.get('back')||'';
+if(!/^https:\/\/([a-z0-9-]+\.)*borealpd\.com(\/[^\s]*)?$/i.test(back))back='';
+const home=back||'/';
+$('goBack').href=home;
+const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+
+document.querySelectorAll('[data-show]').forEach(c=>c.addEventListener('change',()=>c.dataset.show.split(',').forEach(id=>$(id).type=c.checked?'text':'password')));
+
+function msg(id,text,kind){const m=$(id);m.textContent=text||'';m.className='msg'+(kind?' '+kind:'')}
+async function post(path,body){
+  try{
+    const r=await fetch(API+path,{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+    const j=await r.json().catch(()=>({}));
+    return{status:r.status,...j};
+  }catch(e){return{ok:false,error:navigator.onLine===false?'No signal. Signing in needs signal.':'Couldn\u2019t reach the sign-in server. Check your signal and try again.'}}
+}
+function remember(j){try{localStorage.setItem('boreal-signin',JSON.stringify({user:j.user,offlineUntil:j.offlineUntil}))}catch(e){}}
+function signedIn(j,fromLink){
+  remember(j);
+  $('doneTitle').textContent=fromLink?'Password saved':'You\u2019re signed in';
+  $('doneText').textContent='Signed in as '+(j.user.name||j.user.email)+'.';
+  $('goBack').textContent=back?'Go back to the app':'Open the apps';
+  $('iosNote').hidden=!(fromLink&&ios&&!standalone);
+  show('vDone');
+  if(back&&!fromLink)location.replace(back);
+}
+function busy(form,on){form.querySelectorAll('button,input').forEach(x=>x.disabled=on)}
+
+$('vSignin').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.currentTarget;busy(f,true);msg('signinMsg','Signing in\u2026');
+  const j=await post('/auth/signin',{email:$('email').value,password:$('pw').value});
+  busy(f,false);
+  if(j.ok)return signedIn(j,false);
+  msg('signinMsg',j.error||'Sign-in didn\u2019t work. Try again.','bad');
+  if(j.code==='set_password'){$('email2').value=$('email').value}
+});
+$('toLink').onclick=()=>{$('email2').value=$('email').value;msg('linkMsg','');show('vLink');$('email2').focus()};
+$('backToSignin').onclick=()=>{show('vSignin')};
+$('vLink').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.currentTarget;busy(f,true);msg('linkMsg','Sending\u2026');
+  const j=await post('/auth/password-link',{email:$('email2').value});
+  busy(f,false);
+  msg('linkMsg',j.ok?j.message:(j.error||'That didn\u2019t work. Try again.'),j.ok?'good':'bad');
+});
+$('vSet').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if($('new1').value!==$('new2').value)return msg('setMsg','The two passwords don\u2019t match.','bad');
+  const f=e.currentTarget;busy(f,true);msg('setMsg','Saving\u2026');
+  const j=await post('/auth/set-password',{token:q.get('set'),password:$('new1').value});
+  busy(f,false);
+  if(j.ok){history.replaceState(null,'',location.pathname+(back?'?back='+encodeURIComponent(back):''));return signedIn(j,true)}
+  msg('setMsg',j.error||'That didn\u2019t work. Try again.','bad');
+  if(j.code==='bad_link')$('newLink').hidden=false;
+});
+$('newLink').onclick=()=>{msg('linkMsg','');show('vLink')};
+$('signOut').onclick=async()=>{
+  await post('/auth/signout');
+  try{localStorage.removeItem('boreal-signin')}catch(e){}
+  $('pw').value='';msg('signinMsg','You\u2019re signed out on this phone.','good');show('vSignin');
+};
+
+// Start: a link from the email, or already signed in, or the sign-in form.
+if(q.get('set')){show('vSet');$('new1').focus()}
+else{
+  fetch(API+'/auth/me',{credentials:'include',cache:'no-store'}).then(r=>r.json()).then(j=>{
+    if(j&&j.ok)signedIn(j,false);else{show('vSignin');$('email').focus()}
+  }).catch(()=>{show('vSignin');msg('signinMsg',navigator.onLine===false?'No signal. Signing in needs signal.':'','bad')});
+}
+}
+</script>
+</body>
+</html>
