@@ -1,1 +1,3 @@
 / /index.html 200
+/signin /signin/ 301
+/signin/ /signin/index.html 200
