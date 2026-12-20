@@ -121,9 +121,9 @@ setupInstall();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(()=>{});
 </script>
 <!-- One sign-in for every borealpd.com app (boreal-signin.js). Only on borealpd.com: the old GitHub Pages
-     hub (borealelinepd.github.io) serves this same page and stays open. test: true shows TEST COPY in the bar. -->
+     hub (borealelinepd.github.io) serves this same page and stays open. test: true shows TEST by the account button. -->
 <script>if(/(^|\.)borealpd\.com$/i.test(location.hostname)){
-  window.BOREAL_SIGNIN={signinPage:'/signin/',test:/(^|\.)test\.borealpd\.com$/i.test(location.hostname)};
+  window.BOREAL_SIGNIN={signinPage:'/signin/',mount:'header .brand',test:/(^|\.)test\.borealpd\.com$/i.test(location.hostname)};
   document.write('<script src="/boreal-signin.js"><\/script>');
 }</script>
 </body>
