@@ -29,9 +29,9 @@ use from the old icon). Remove `"oldHub": true` once no one needs it there.
 | Equipment Certs | certs.borealpd.com (GitHub Pages; address is etched on labels, keep it) | pd-certs |
 | Trailer Supplies | borealelinepd.github.io/trailer-supplies (old hub only for now) | trailer-supplies |
 
-## Sign-in (testing on branch signin-test)
-Branch `signin-test` is a test copy at test.borealpd.com (its own Worker, `boreal-hub-test`, which builds this branch).
+## Sign-in (live Dec 19 2026)
 - `signin/` is the one sign-in page for every borealpd.com app. Apps send people here with `?back=<their address>`.
-- `boreal-signin.js` (version 1.0) is the piece each app includes. The same file goes in every app repo.
-- Passwords and who may sign in are handled by api.borealpd.com (repo boreal-api, `/auth/...`).
-- When it goes live: merge into main but keep main's `wrangler.jsonc` (boreal-hub, borealpd.com).
+- `boreal-signin.js` (version 1.1) is the piece each app includes. The same file goes in every app repo.
+- Passwords and who may sign in are handled by api.borealpd.com (repo boreal-api, `/auth/...`); access = App access ticked in the Employees table.
+- The sign-in only runs on borealpd.com addresses, so the old hub at borealelinepd.github.io stays open.
+- Branch `signin-test` is the test copy at test.borealpd.com (Worker `boreal-hub-test`).
