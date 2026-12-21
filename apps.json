@@ -24,16 +24,16 @@
     {
       "name": "Whiteboard",
       "about": "Run counter, stage counts and shift notes",
-      "url": "https://borealelinepd.github.io/Whiteboard/",
-      "icon": "",
-      "ready": false
+      "url": "https://whiteboard-test.borealpd.com/",
+      "icon": "icons/whiteboard.png",
+      "ready": true
     },
     {
       "name": "Trailer Supplies",
       "about": "Request restock items for the trailer",
-      "url": "https://borealelinepd.github.io/trailer-supplies/",
+      "url": "https://trailers-test.borealpd.com/",
       "icon": "icons/trailer-supplies.png",
-      "ready": false,
+      "ready": true,
       "oldHub": true
     },
     {
