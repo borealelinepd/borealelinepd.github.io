@@ -40,9 +40,9 @@
     {
       "name": "PJHA",
       "about": "Pre-job hazard assessment and safety meeting",
-      "url": "https://borealelinepd.github.io/pjha/",
-      "icon": "",
-      "ready": false
+      "url": "https://pjha.borealpd.com/",
+      "icon": "icons/pjha.png",
+      "ready": true
     }
   ]
 }
