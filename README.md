@@ -36,3 +36,8 @@ use from the old icon). Remove `"oldHub": true` once no one needs it there.
 - Passwords and who may sign in are handled by api.borealpd.com (repo boreal-api, `/auth/...`); access = App access ticked in the Employees table.
 - The sign-in only runs on borealpd.com addresses, so the old hub at borealelinepd.github.io stays open.
 - Branch `signin-test` is the test copy at test.borealpd.com (Worker `boreal-hub-test`).
+
+## Notifications (Dec 21 2026)
+- The first time a signed-in person opens the hub, a "Turn on notifications" box shows. One tap brings up the phone's Allow prompt (phones only allow that after a tap). "Not now" hides it for 7 days.
+- iPhone: notifications only work once Boreal Apps is on the home screen and opened from there, so on iPhone Safari the box says to add it first.
+- `sw.js` shows the notifications and opens the page each one points to (e.g. a PJHA signing page). The server side is api.borealpd.com `/push/...` (repo boreal-api).
