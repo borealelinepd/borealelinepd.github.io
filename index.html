@@ -44,6 +44,10 @@ a.app .go{margin-left:auto;font-size:26px;color:var(--gold);flex:none}
 .tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .tip{margin-top:26px;font-size:14px;color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:12px 14px}
 .tip b{color:var(--ink)}
+.notif{background:light-dark(#eef6ff,#14202f);border:1px solid var(--navy);border-radius:14px;padding:14px;margin:0 0 6px;font-size:15px}
+.notif .ibar{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.notif small{display:block;margin-top:8px;color:var(--mute)}
+.non{margin-top:14px;font-size:14px;color:var(--mute)}.non button{font:600 14px system-ui,sans-serif;background:none;border:0;color:var(--ink);text-decoration:underline;padding:6px 2px;min-height:36px}
 </style>
 </head>
 <body>
@@ -63,9 +67,18 @@ a.app .go{margin-left:auto;font-size:26px;color:var(--gold);flex:none}
       <button class="b" id="installHide" type="button">Hide</button>
     </div>
   </div>
+  <div class="notif" id="notif" hidden>
+    <div id="notifT"><b>Turn on notifications</b> so your phone lets you know when someone asks you to sign a PJHA.</div>
+    <div class="ibar" id="notifBar">
+      <button class="b p" id="notifGo" type="button">Turn on</button>
+      <button class="b" id="notifHide" type="button">Not now</button>
+    </div>
+    <small id="notifMsg" role="status"></small>
+  </div>
   <h2>Apps</h2>
   <div class="apps" id="apps"><p class="empty">Loading apps…</p></div>
   <div class="tip">Open each app once with signal so it also works offline.</div>
+  <p class="non" id="non" hidden>Notifications are on for this phone. <button type="button" id="nonTest">Send me a test</button> <span id="nonMsg" role="status"></span></p>
 </main>
 <script>
 /* The app list comes from apps.json. Only apps with "ready": true show.
@@ -121,6 +134,59 @@ addEventListener('appinstalled',()=>{$('install').hidden=true});
 setupInstall();
 }
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(()=>{});
+</script>
+<script>
+/* Phone notifications (e.g. "Please sign the PJHA"). Shown only on borealpd.com, once signed in.
+   Phones only show their Allow prompt after a tap, so the first time the hub is opened it shows a
+   "Turn on notifications" box; one tap brings up the Allow prompt. On iPhone this works only once
+   Boreal Apps is on the home screen and opened from there (Apple's rule). The server side is
+   api.borealpd.com/push/ (repo boreal-api, src/apps/push.js). */
+if(/(^|\.)borealpd\.com$/i.test(location.hostname)){
+const API='https://api.borealpd.com',$=id=>document.getElementById(id),HIDE='hub-notif-hidden',SENT='hub-notif-sent';
+const ios=()=>{const ua=navigator.userAgent||'';return /iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1)};
+const standalone=()=>(matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+const canPush=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const keyBytes=s=>{const t=s.replace(/-/g,'+').replace(/_/g,'/');return Uint8Array.from(atob(t+'==='.slice((t.length+3)%4)),c=>c.charCodeAt(0))};
+const post=(path,body)=>fetch(API+path,{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})}).then(r=>r.json().catch(()=>({ok:false})));
+const box=$('notif'),msg=$('notifMsg');
+const hiddenRecently=()=>{try{const t=+localStorage.getItem(HIDE)||0;return t&&Date.now()-t<7*864e5}catch(e){return false}};
+async function subscribe(){
+  const reg=await navigator.serviceWorker.ready;
+  let sub=await reg.pushManager.getSubscription();
+  if(!sub){const k=await fetch(API+'/push/key').then(r=>r.json());sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:keyBytes(k.publicKey)})}
+  const j=await post('/push/subscribe',{subscription:sub.toJSON()});
+  if(!j.ok)throw new Error(j.error||'The server did not take it');
+  try{localStorage.setItem(SENT,String(Date.now()))}catch(e){}
+}
+function showOn(){box.hidden=true;$('non').hidden=false}
+async function setup(user){
+  if(!user)return;
+  if(!canPush()){
+    if(ios()&&!standalone()&&!hiddenRecently()){$('notifT').innerHTML='<b>Notifications on iPhone:</b> add Boreal Apps to your home screen first (see above), then open it from the home screen icon and turn notifications on there.';$('notifGo').hidden=true;box.hidden=false}
+    return;
+  }
+  const p=Notification.permission;
+  if(p==='granted'){ // already allowed: make sure the server has this phone for this person (once a day)
+    showOn();let last=0;try{last=+localStorage.getItem(SENT)||0}catch(e){}
+    if(Date.now()-last>864e5)subscribe().catch(()=>{});
+    return;
+  }
+  if(p==='denied'){if(!hiddenRecently()){$('notifT').innerHTML='<b>Notifications are blocked</b> for Boreal Apps on this phone. To get PJHA signing requests, allow notifications for borealpd.com in your phone or browser settings.';$('notifGo').hidden=true;box.hidden=false}return}
+  if(!hiddenRecently())box.hidden=false;
+}
+$('notifGo').onclick=async()=>{
+  msg.textContent='';
+  try{
+    const p=await Notification.requestPermission();
+    if(p!=='granted'){msg.textContent=p==='denied'?'Notifications were blocked. You can allow them later in your phone settings.':'Notifications are still off.';return}
+    msg.textContent='Turning on…';await subscribe();msg.textContent='';showOn();
+    post('/push/test').catch(()=>{});
+  }catch(e){msg.textContent='Could not turn on notifications: '+(e&&e.message||e)}
+};
+$('notifHide').onclick=()=>{try{localStorage.setItem(HIDE,String(Date.now()))}catch(e){}box.hidden=true};
+$('nonTest').onclick=async()=>{const m=$('nonMsg');m.textContent='Sending…';try{await subscribe();const j=await post('/push/test');m.textContent=j.ok?'Sent. It should show in a few seconds.':(j.error||'Could not send')}catch(e){m.textContent='Could not send: '+(e&&e.message||e)}};
+addEventListener('borealsignin',e=>setup(e.detail));
+}
 </script>
 <!-- One sign-in for every borealpd.com app (boreal-signin.js). Only on borealpd.com: the old GitHub Pages
      hub (borealelinepd.github.io) serves this same page and stays open. test: true shows TEST by the account button. -->
