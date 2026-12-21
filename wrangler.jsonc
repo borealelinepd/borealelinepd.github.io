@@ -8,6 +8,8 @@
   // _redirects then serves index.html for the bare address.
   "assets": { "directory": "./", "html_handling": "none" },
   // The live hub is borealpd.com. hub-test.borealpd.com stays as a second address for trying changes.
+  // Needed for Cloudflare to build a preview of each pull request (npx wrangler preview).
+  "previews": {},
   "routes": [
     { "pattern": "borealpd.com", "custom_domain": true },
     { "pattern": "hub-test.borealpd.com", "custom_domain": true }
