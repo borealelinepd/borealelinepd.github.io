@@ -43,6 +43,13 @@
       "url": "https://pjha.borealpd.com/",
       "icon": "icons/pjha.png",
       "ready": true
+    },
+    {
+      "name": "Crew Schedule",
+      "about": "Time off requests, crew schedule and crew change",
+      "url": "https://crew.borealpd.com/",
+      "icon": "icons/crew.png",
+      "ready": true
     }
   ]
 }
