@@ -85,7 +85,9 @@ function draw(list){
   box.innerHTML=apps.map(a=>{
     const ok=live(a);
     const icon=a.icon?esc(a.icon):'icon-192.png';
-    return '<a class="app'+(ok?'':' off')+'" href="'+esc(a.url)+'"><img src="'+icon+'" alt=""><div><b>'+esc(a.name)+'</b><span>'+esc(a.about)+'</span></div>'+(ok?'<span class="go">›</span>':'<span class="soon">Not ready</span>')+'</a>';
+    // On the old hub, "oldUrl" opens the app's old address, where its Move button carries saved entries to the new one.
+    const url=oldHub&&a.oldUrl?a.oldUrl:a.url;
+    return '<a class="app'+(ok?'':' off')+'" href="'+esc(url)+'"><img src="'+icon+'" alt=""><div><b>'+esc(a.name)+'</b><span>'+esc(a.about)+'</span></div>'+(ok?'<span class="go">›</span>':'<span class="soon">Not ready</span>')+'</a>';
   }).join('');
 }
 fetch('apps.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>draw(d.apps)).catch(()=>{

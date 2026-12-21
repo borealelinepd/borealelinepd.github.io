@@ -27,7 +27,7 @@ use from the old icon). Remove `"oldHub": true` once no one needs it there.
 | BHA Builder | bha.borealpd.com | bha-builder |
 | Issue Reports | issues.borealpd.com | issue-reports |
 | Equipment Certs | certs.borealpd.com (GitHub Pages; address is etched on labels, keep it) | pd-certs |
-| Trailer Supplies | borealelinepd.github.io/trailer-supplies (old hub only for now) | trailer-supplies |
+| Trailer Supplies | trailers.borealpd.com (Worker trailer-supplies, branch cloudflare; test copy trailers-test.borealpd.com). The old hub's tile opens the old address (`"oldUrl"`), where Move my list carries a crew's list across | trailer-supplies |
 
 ## Sign-in (live Dec 19 2026)
 - `signin/` is the one sign-in page for every borealpd.com app. Apps send people here with `?back=<their address>`.
