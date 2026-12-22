@@ -22,26 +22,49 @@
       "ready": true
     },
     {
-      "name": "Whiteboard",
+      "name": "White Board",
       "about": "Run counter, stage counts and shift notes",
-      "url": "https://whiteboard-test.borealpd.com/",
+      "url": "https://whiteboard.borealpd.com/",
       "icon": "icons/whiteboard.png",
+      "ready": true,
+      "oldUrl": "https://borealelinepd.github.io/Whiteboard/"
+    },
+    {
+      "name": "QC Review",
+      "about": "Review and sign your unit's BHA QCs",
+      "url": "https://whiteboard.borealpd.com/qc.html",
+      "icon": "icons/qc-review.png",
       "ready": true
     },
     {
       "name": "Trailer Supplies",
       "about": "Request restock items for the trailer",
-      "url": "https://trailers-test.borealpd.com/",
+      "url": "https://trailers.borealpd.com/",
       "icon": "icons/trailer-supplies.png",
       "ready": true,
-      "oldHub": true
+      "oldHub": true,
+      "oldUrl": "https://borealelinepd.github.io/trailer-supplies/"
     },
     {
       "name": "PJHA",
       "about": "Pre-job hazard assessment and safety meeting",
-      "url": "https://borealelinepd.github.io/pjha/",
-      "icon": "",
-      "ready": false
+      "url": "https://pjha.borealpd.com/",
+      "icon": "icons/pjha.png",
+      "ready": true
+    },
+    {
+      "name": "Crew Schedule",
+      "about": "Time off requests, crew schedule and crew change",
+      "url": "https://crew.borealpd.com/",
+      "icon": "icons/crew.png",
+      "ready": true
+    },
+    {
+      "name": "BHA QC",
+      "about": "BHA checks, photos and supervisor sign-off",
+      "url": "https://qc.borealpd.com/",
+      "icon": "icons/bha-qc.png",
+      "ready": true
     }
   ]
 }

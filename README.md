@@ -27,7 +27,12 @@ use from the old icon). Remove `"oldHub": true` once no one needs it there.
 | BHA Builder | bha.borealpd.com | bha-builder |
 | Issue Reports | issues.borealpd.com | issue-reports |
 | Equipment Certs | certs.borealpd.com (GitHub Pages; address is etched on labels, keep it) | pd-certs |
-| Trailer Supplies | borealelinepd.github.io/trailer-supplies (old hub only for now) | trailer-supplies |
+| Trailer Supplies | trailers.borealpd.com (Worker trailer-supplies, branch cloudflare; test copy trailers-test.borealpd.com). The old hub's tile opens the old address (`"oldUrl"`), where Move my list carries a crew's list across | trailer-supplies |
+| PJHA | pjha.borealpd.com (Worker pjha) | pjha |
+| Crew Schedule | crew.borealpd.com (Worker crew-test, which also answers crew-test.borealpd.com) | crew |
+| BHA QC | qc.borealpd.com (Worker bha-qc) | bha-qc |
+| White Board | whiteboard.borealpd.com (Worker whiteboard, branch cloudflare). The old hub's tile opens the old address (`"oldUrl"`) until the job still using it is done | Whiteboard |
+| QC Review | whiteboard.borealpd.com/qc.html (a page of White Board) | Whiteboard |
 
 ## Sign-in (live Dec 19 2026)
 - `signin/` is the one sign-in page for every borealpd.com app. Apps send people here with `?back=<their address>`.
@@ -35,3 +40,8 @@ use from the old icon). Remove `"oldHub": true` once no one needs it there.
 - Passwords and who may sign in are handled by api.borealpd.com (repo boreal-api, `/auth/...`); access = App access ticked in the Employees table.
 - The sign-in only runs on borealpd.com addresses, so the old hub at borealelinepd.github.io stays open.
 - Branch `signin-test` is the test copy at test.borealpd.com (Worker `boreal-hub-test`).
+
+## Notifications (Dec 21 2026)
+- The first time a signed-in person opens the hub, a "Turn on notifications" box shows. One tap brings up the phone's Allow prompt (phones only allow that after a tap). "Not now" hides it for 7 days.
+- iPhone: notifications only work once Boreal Apps is on the home screen and opened from there, so on iPhone Safari the box says to add it first.
+- `sw.js` shows the notifications and opens the page each one points to (e.g. a PJHA signing page). The server side is api.borealpd.com `/push/...` (repo boreal-api).
