@@ -15,6 +15,13 @@
       "ready": true
     },
     {
+      "name": "Maintenance",
+      "about": "Unit, accumulator and WCV maintenance reports",
+      "url": "https://maintenance.borealpd.com/",
+      "icon": "icons/maintenance.png",
+      "ready": true
+    },
+    {
       "name": "Equipment Certs",
       "about": "Look up equipment certs by serial number or QR label",
       "url": "https://certs.borealpd.com/",
