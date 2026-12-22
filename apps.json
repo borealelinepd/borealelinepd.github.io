@@ -30,6 +30,13 @@
       "oldUrl": "https://borealelinepd.github.io/Whiteboard/"
     },
     {
+      "name": "XO Notes",
+      "about": "Days and Nights crew change notes, today's and past",
+      "url": "https://whiteboard.borealpd.com/notes.html",
+      "icon": "icons/xo-notes.png",
+      "ready": true
+    },
+    {
       "name": "QC Review",
       "about": "Review and sign your unit's BHA QCs",
       "url": "https://whiteboard.borealpd.com/qc.html",
