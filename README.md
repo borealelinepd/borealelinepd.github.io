@@ -30,6 +30,7 @@ use from the old icon). Remove `"oldHub": true` once no one needs it there.
 | Trailer Supplies | trailers.borealpd.com (Worker trailer-supplies, branch cloudflare; test copy trailers-test.borealpd.com). The old hub's tile opens the old address (`"oldUrl"`), where Move my list carries a crew's list across | trailer-supplies |
 | PJHA | pjha.borealpd.com (Worker pjha) | pjha |
 | Crew Schedule | crew.borealpd.com (Worker crew-test, which also answers crew-test.borealpd.com) | crew |
+| BHA QC | qc.borealpd.com (Worker bha-qc) | bha-qc |
 
 ## Sign-in (live Dec 19 2026)
 - `signin/` is the one sign-in page for every borealpd.com app. Apps send people here with `?back=<their address>`.

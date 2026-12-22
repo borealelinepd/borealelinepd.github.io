@@ -50,6 +50,13 @@
       "url": "https://crew.borealpd.com/",
       "icon": "icons/crew.png",
       "ready": true
+    },
+    {
+      "name": "BHA QC",
+      "about": "BHA checks, photos and supervisor sign-off",
+      "url": "https://qc.borealpd.com/",
+      "icon": "icons/bha-qc.png",
+      "ready": true
     }
   ]
 }
