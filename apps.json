@@ -34,7 +34,7 @@
       "about": "Review and sign your unit's BHA QCs",
       "url": "https://whiteboard.borealpd.com/qc.html",
       "icon": "icons/qc-review.png",
-      "ready": true
+      "ready": false
     },
     {
       "name": "Trailer Supplies",
