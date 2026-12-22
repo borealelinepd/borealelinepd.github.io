@@ -1,6 +1,6 @@
 /* Hub service worker: caches only the hub page, its app list and its icons.
    Each app has its own address and its own service worker for its own files. */
-const CACHE='hub-v16';
+const CACHE='hub-v17';
 const OWN=['/','/index.html','/apps.json','/manifest.webmanifest','/logo.png','/icon-192.png','/icon-512.png',
   '/icons/bha-builder.png','/icons/issues.png','/icons/trailer-supplies.png','/icons/certs.png','/icons/pjha.png','/icons/crew.png','/icons/bha-qc.png','/icons/whiteboard.png','/icons/qc-review.png','/boreal-signin.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(OWN.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
