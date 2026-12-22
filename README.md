@@ -31,6 +31,8 @@ use from the old icon). Remove `"oldHub": true` once no one needs it there.
 | PJHA | pjha.borealpd.com (Worker pjha) | pjha |
 | Crew Schedule | crew.borealpd.com (Worker crew-test, which also answers crew-test.borealpd.com) | crew |
 | BHA QC | qc.borealpd.com (Worker bha-qc) | bha-qc |
+| White Board | whiteboard.borealpd.com (Worker whiteboard, branch cloudflare). The old hub's tile opens the old address (`"oldUrl"`) until the job still using it is done | Whiteboard |
+| QC Review | whiteboard.borealpd.com/qc.html (a page of White Board) | Whiteboard |
 
 ## Sign-in (live Dec 19 2026)
 - `signin/` is the one sign-in page for every borealpd.com app. Apps send people here with `?back=<their address>`.

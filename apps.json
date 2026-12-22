@@ -22,11 +22,19 @@
       "ready": true
     },
     {
-      "name": "Whiteboard",
+      "name": "White Board",
       "about": "Run counter, stage counts and shift notes",
-      "url": "https://borealelinepd.github.io/Whiteboard/",
-      "icon": "",
-      "ready": false
+      "url": "https://whiteboard.borealpd.com/",
+      "icon": "icons/whiteboard.png",
+      "ready": true,
+      "oldUrl": "https://borealelinepd.github.io/Whiteboard/"
+    },
+    {
+      "name": "QC Review",
+      "about": "Review and sign your unit's BHA QCs",
+      "url": "https://whiteboard.borealpd.com/qc.html",
+      "icon": "icons/qc-review.png",
+      "ready": true
     },
     {
       "name": "Trailer Supplies",
