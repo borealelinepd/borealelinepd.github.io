@@ -95,9 +95,10 @@ a.app .go{margin-left:auto;font-size:26px;color:var(--gold);flex:none}
                        change). Shown for 14 days after it was sent, until this phone opens Crew Schedule.
      Trailer Supplies  api.borealpd.com/hub/notices: lists waiting to be filled, for the tech team only (after the supervisor
                        sends a list on; shop lists right away). The dot counts the lists newer than this phone last opened it.
-   TEST ONLY for now: runs on test.borealpd.com only (HUB_NOTICES_ON), so the live hub shows no dots until Ira says. */
+   Live on borealpd.com and its test copies (Ira, Dec 23 2026); not on the old GitHub Pages address. */
 window.HUB_NOTICES=(function(){
-  const on=/^test\.borealpd\.com$/i.test(location.hostname); // HUB_NOTICES_ON: test hub only
+  const on=/(^|\.)borealpd\.com$/i.test(location.hostname); // borealpd.com, test. and hub-test.; not the old github.io hub
+  const testHub=/^(test|hub-test)\.borealpd\.com$/i.test(location.hostname); // yellow note + "Show the dots again" on test copies only
   const CREW_NEWS='https://crew.borealpd.com/api/news', HUB_API='https://api.borealpd.com/hub/notices';
   const SHOW_DAYS=14, K=n=>'hub-seen:'+n;
   const seen=n=>{try{return localStorage.getItem(K(n))||''}catch(e){return ''}};
@@ -123,7 +124,7 @@ window.HUB_NOTICES=(function(){
     return {id:lists[0].at,line:fresh.length===1?'1 new list':fresh.length+' new lists'};
   }
   const api={
-    on,
+    on, testHub,
     get(name){return name==='Crew Schedule'?crewNotice():name==='Trailer Supplies'?trailerNotice():null},
     markSeen(name){const n=api.get(name);if(n)remember(name,n.id)},
     reset(){['Crew Schedule','Trailer Supplies'].forEach(n=>{try{localStorage.removeItem(K(n))}catch(e){}})},
@@ -170,7 +171,7 @@ document.getElementById('apps').addEventListener('click',e=>{
   HUB_NOTICES.markSeen(t.dataset.notice);t.removeAttribute('data-notice');
   t.querySelectorAll('.dot,.new').forEach(x=>x.remove());
 });
-if(HUB_NOTICES.on){
+if(HUB_NOTICES.testHub){
   document.getElementById('testnote').hidden=false;
   document.getElementById('dotsAgain').onclick=()=>{HUB_NOTICES.reset();if(lastList)draw(lastList)};
 }
