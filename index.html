@@ -153,7 +153,8 @@ const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function draw(list){
   const box=document.getElementById('apps');
   const live=a=>a.ready===true||(oldHub&&a.oldHub===true);
-  const apps=(list||[]).filter(a=>a&&a.name&&a.url&&(live(a)||showAll));
+  // "managers": true tiles (Runs) show only to managers: the same people who see Signed-off QCs in BHA QC.
+  const apps=(list||[]).filter(a=>a&&a.name&&a.url&&(live(a)||showAll)&&(a.managers!==true||isManager()||showAll));
   if(!apps.length){box.innerHTML='<p class="empty">No apps yet.</p>';return}
   box.innerHTML=apps.map(a=>{
     const ok=live(a);
@@ -165,6 +166,16 @@ function draw(list){
   }).join('');
 }
 let lastList=null;
+/* Managers: api.borealpd.com/runs/access says so for the signed-in person (App access, and Position with
+   "Manager" or Approves absences ticked). Kept on the phone so the tile shows with no signal too.
+   Test hub: everyone signed in sees manager tiles, so the Runs page can be tried. */
+const MGR='hub-manager',testHub=/(^|\.)test\.borealpd\.com$/i.test(location.hostname);
+function isManager(){if(testHub)return true;try{return localStorage.getItem(MGR)==='1'}catch(e){return false}}
+function checkManager(){if(!/(^|\.)borealpd\.com$/i.test(location.hostname))return;
+  fetch('https://api.borealpd.com/runs/access',{credentials:'include',cache:'no-store'}).then(r=>r.json()).then(j=>{
+    if(!j||j.ok!==true)return;const was=isManager();try{localStorage.setItem(MGR,j.manager?'1':'0')}catch(e){}
+    if(was!==isManager()&&lastList)draw(lastList)}).catch(()=>{})}
+addEventListener('borealsignin',e=>{if(e.detail)checkManager();else{try{localStorage.removeItem(MGR)}catch(_){}}});
 // Opening an app from its tile clears that tile's dot on this phone.
 document.getElementById('apps').addEventListener('click',e=>{
   const t=e.target.closest('a[data-notice]');if(!t)return;
