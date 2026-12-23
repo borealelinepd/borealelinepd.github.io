@@ -22,6 +22,13 @@
       "ready": true
     },
     {
+      "name": "Line Records",
+      "about": "Line length, runs and wear for every reel",
+      "url": "https://lines.borealpd.com/",
+      "icon": "icons/line-records.png",
+      "ready": true
+    },
+    {
       "name": "Equipment Certs",
       "about": "Look up equipment certs by serial number or QR label",
       "url": "https://certs.borealpd.com/",

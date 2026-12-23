@@ -27,6 +27,7 @@ use from the old icon). Remove `"oldHub": true` once no one needs it there.
 | BHA Builder | bha.borealpd.com | bha-builder |
 | Issue Reports | issues.borealpd.com | issue-reports |
 | Maintenance | maintenance.borealpd.com (Worker maintenance; also answers maintenance-test.borealpd.com) | maintenance |
+| Line Records | lines.borealpd.com (Worker line-records; also answers lines-test.borealpd.com, same records) | line-records |
 | Equipment Certs | certs.borealpd.com (GitHub Pages; address is etched on labels, keep it) | pd-certs |
 | Trailer Supplies | trailers.borealpd.com (Worker trailer-supplies, branch cloudflare; test copy trailers-test.borealpd.com). The old hub's tile opens the old address (`"oldUrl"`), where Move my list carries a crew's list across | trailer-supplies |
 | Safety (PJHA, Hazard ID, Safe Start) | pjha.borealpd.com (Worker pjha) | pjha |
