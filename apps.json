@@ -79,6 +79,14 @@
       "url": "https://qc.borealpd.com/",
       "icon": "icons/bha-qc.png",
       "ready": true
+    },
+    {
+      "name": "Runs",
+      "about": "Runs per month and year from BHA QCs",
+      "url": "/runs.html",
+      "icon": "icons/runs.png",
+      "ready": true,
+      "managers": true
     }
   ]
 }
