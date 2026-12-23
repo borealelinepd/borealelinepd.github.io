@@ -8,9 +8,9 @@
 <link rel="icon" href="icon-192.png">
 <style>
 /* Runs dashboard: runs per month and per year. A run is one signed-off BHA QC.
-   A page of the hub, not its own app. Managers only (same people as Signed-off QCs in BHA QC).
+   A page of the hub, not its own app. Managers and supervisors only (api.borealpd.com/runs/access decides).
    Numbers: api.borealpd.com/runs/totals (repo boreal-api, src/apps/runs.js), which reads the "Run Totals" table in the
-   BHA QC Airtable base (filled every night at 2:30 AM by the automation "Count signed-off QCs") and keeps it an hour.
+   BHA QC Airtable base (filled once a day at 11:45 PM by the automation "Count signed-off QCs") and keeps it an hour.
    On the test hub (test.borealpd.com) it shows made-up numbers; add ?real to try the real ones there. */
 :root{color-scheme:light dark;--bg:light-dark(#f3f4f6,#0f1216);--card:light-dark(#fff,#1a1e25);--ink:light-dark(#13171c,#eef0f3);--mute:light-dark(#5b646d,#9aa4ae);--line:light-dark(#e3e6ea,#2c323b);--grid:light-dark(#eceef1,#262b33);--navy:#0f1b3d;--navy2:#1d3170;--gold:#e2a21a;--gold2:#f5c451;--bar:light-dark(#2f5bd3,#6f95f2);--bar2:light-dark(#5f86ec,#93b0f7);--track:light-dark(#eef1f5,#252a32)}
 *{box-sizing:border-box}
@@ -91,6 +91,8 @@ tr.tot td{font-weight:800;border-bottom:0;font-size:16px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:640px){.two{grid-template-columns:1fr}}
 .foot{font-size:13px;color:var(--mute);margin:4px 2px 0}
+.when{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin:-4px 2px 12px}
+.when svg{width:16px;height:16px;flex:none}
 @media (prefers-reduced-motion:reduce){.chart .bs,.rank .meter b{animation:none}}
 </style>
 </head>
@@ -112,6 +114,7 @@ tr.tot td{font-weight:800;border-bottom:0;font-size:16px}
       <div class="yr"><button type="button" id="prev" aria-label="Year before">‹</button><b id="year"></b><button type="button" id="next" aria-label="Year after">›</button></div>
       <button class="pdf" type="button" id="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Download PDF</button>
     </div>
+    <p class="when"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="when">Counted once a day at 11:45 PM, so QCs signed off today show up tomorrow.</span></p>
     <div class="hero">
       <div class="k" id="heroK">Runs this year</div>
       <div class="big"><span id="heroN">0</span><small id="heroS"></small></div>
@@ -175,7 +178,7 @@ async function load(){
   if(TEST){data=madeUp();$('testnote').hidden=false;return show()}
   try{
     const d=await fetch(API+'/runs/totals',{credentials:'include',cache:'no-store'}).then(r=>r.json());
-    if(!d.ok){$('msg').textContent=d.code==='not_manager'?'This page is for managers.':(d.error||'Could not load the runs. Try again in a minute.');return}
+    if(!d.ok){$('msg').textContent=d.code==='not_manager'?'This page is for managers and supervisors.':(d.error||'Could not load the runs. Try again in a minute.');return}
     data=d;show();
   }catch(e){$('msg').textContent='The runs need signal to load. Try again when you have signal.'}
 }
@@ -220,7 +223,8 @@ function show(){
     const fut=cur&&i>cm;return '<tr class="'+(cur&&i===cm?'cur':fut?'fut':'')+'"><td>'+MON[i]+'</td><td class="mb">'+(n?'<span style="width:'+(n/top*100).toFixed(1)+'%"></span>':'')+'</td><td class="n">'+(fut?'-':fmt(n))+'</td></tr>'}).join('')+
     '<tr class="tot"><td>Total</td><td></td><td class="n">'+fmt(d.total)+'</td></tr>';
   const up=data.updated?new Date(data.updated):null;
-  $('foot').textContent='A run is one signed-off BHA QC, counted every night by month, unit and company.'+(up?' Last counted '+up.toLocaleString([], {dateStyle:'medium',timeStyle:'short'})+'.':'');
+  $('foot').textContent='A run is one signed-off BHA QC, by month, unit and company.';
+  $('when').textContent='Counted once a day at 11:45 PM, so QCs signed off today show up tomorrow.'+(up?' Last counted '+up.toLocaleString([], {dateStyle:'medium',timeStyle:'short'})+'.':'');
 }
 
 function rank(d){
@@ -301,7 +305,7 @@ function pdfFor(y){
   const cut=(list,k)=>{const it=list.slice(0,k).map(([a,n])=>[a,fmt(n)]);if(list.length>k)it.push(['+ '+(list.length-k)+' more',fmt(list.slice(k).reduce((s,x)=>s+x[1],0))]);return it.length?it:[['No runs this year','']]};
   table(225,150,'By unit',{head:'Unit',items:cut(d.units,14)},392);
   table(410,162,'By company',{head:'Company',items:cut(d.clients,14)},392);
-  rgb(91,100,109);text(40,34,'A run is one signed-off BHA QC, counted every night by month, unit and company. Boreal Field Apps, borealpd.com',8);
+  rgb(91,100,109);text(40,34,'A run is one signed-off BHA QC. Counted once a day at 11:45 PM, so QCs signed off on the day this was made show up the next day.',8);
   const content=L.join('\n');
   const objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
     '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>',
