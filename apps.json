@@ -40,8 +40,7 @@
       "about": "Run counter, stage counts and shift notes",
       "url": "https://whiteboard.borealpd.com/",
       "icon": "icons/whiteboard.png",
-      "ready": true,
-      "oldUrl": "https://borealelinepd.github.io/Whiteboard/"
+      "ready": true
     },
     {
       "name": "XO Notes",

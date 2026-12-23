@@ -33,7 +33,7 @@ use from the old icon). Remove `"oldHub": true` once no one needs it there.
 | Safety (PJHA, Hazard ID, Safe Start) | pjha.borealpd.com (Worker pjha) | pjha |
 | Crew Schedule | crew.borealpd.com (Worker crew-test, which also answers crew-test.borealpd.com) | crew |
 | BHA QC | qc.borealpd.com (Worker bha-qc) | bha-qc |
-| White Board | whiteboard.borealpd.com (Worker whiteboard, branch cloudflare). The old hub's tile opens the old address (`"oldUrl"`) until the job still using it is done | Whiteboard |
+| White Board | whiteboard.borealpd.com (Worker whiteboard, branch cloudflare). The old address (borealelinepd.github.io/whiteboard) only shows a "moved" page since Dec 23 2026 | Whiteboard |
 | XO Notes | whiteboard.borealpd.com/notes.html (a page of White Board; shows each person only the jobs they may see) | Whiteboard |
 | QC Review | whiteboard.borealpd.com/qc.html (a page of White Board) | Whiteboard |
 
