@@ -15,6 +15,13 @@
       "ready": true
     },
     {
+      "name": "Maintenance",
+      "about": "Unit, accumulator and WCV maintenance reports",
+      "url": "https://maintenance.borealpd.com/",
+      "icon": "icons/maintenance.png",
+      "ready": true
+    },
+    {
       "name": "Equipment Certs",
       "about": "Look up equipment certs by serial number or QR label",
       "url": "https://certs.borealpd.com/",
@@ -30,11 +37,18 @@
       "oldUrl": "https://borealelinepd.github.io/Whiteboard/"
     },
     {
+      "name": "XO Notes",
+      "about": "Days and Nights crew change notes, today's and past",
+      "url": "https://whiteboard.borealpd.com/notes.html",
+      "icon": "icons/xo-notes.png",
+      "ready": true
+    },
+    {
       "name": "QC Review",
       "about": "Review and sign your unit's BHA QCs",
       "url": "https://whiteboard.borealpd.com/qc.html",
       "icon": "icons/qc-review.png",
-      "ready": true
+      "ready": false
     },
     {
       "name": "Trailer Supplies",
@@ -46,8 +60,8 @@
       "oldUrl": "https://borealelinepd.github.io/trailer-supplies/"
     },
     {
-      "name": "PJHA",
-      "about": "Pre-job hazard assessment and safety meeting",
+      "name": "Safety",
+      "about": "PJHA, Hazard ID and Safe Start",
       "url": "https://pjha.borealpd.com/",
       "icon": "icons/pjha.png",
       "ready": true

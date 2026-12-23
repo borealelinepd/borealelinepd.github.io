@@ -26,12 +26,14 @@ use from the old icon). Remove `"oldHub": true` once no one needs it there.
 | --- | --- | --- |
 | BHA Builder | bha.borealpd.com | bha-builder |
 | Issue Reports | issues.borealpd.com | issue-reports |
+| Maintenance | maintenance.borealpd.com (Worker maintenance; also answers maintenance-test.borealpd.com) | maintenance |
 | Equipment Certs | certs.borealpd.com (GitHub Pages; address is etched on labels, keep it) | pd-certs |
 | Trailer Supplies | trailers.borealpd.com (Worker trailer-supplies, branch cloudflare; test copy trailers-test.borealpd.com). The old hub's tile opens the old address (`"oldUrl"`), where Move my list carries a crew's list across | trailer-supplies |
-| PJHA | pjha.borealpd.com (Worker pjha) | pjha |
+| Safety (PJHA, Hazard ID, Safe Start) | pjha.borealpd.com (Worker pjha) | pjha |
 | Crew Schedule | crew.borealpd.com (Worker crew-test, which also answers crew-test.borealpd.com) | crew |
 | BHA QC | qc.borealpd.com (Worker bha-qc) | bha-qc |
 | White Board | whiteboard.borealpd.com (Worker whiteboard, branch cloudflare). The old hub's tile opens the old address (`"oldUrl"`) until the job still using it is done | Whiteboard |
+| XO Notes | whiteboard.borealpd.com/notes.html (a page of White Board; shows each person only the jobs they may see) | Whiteboard |
 | QC Review | whiteboard.borealpd.com/qc.html (a page of White Board) | Whiteboard |
 
 ## Sign-in (live Dec 19 2026)

@@ -30,6 +30,12 @@ a.app b{display:block;font-size:18px}
 a.app span{color:var(--mute);font-size:14px}
 a.app .soon{margin-left:auto;font-size:12px;font-weight:600;color:var(--mute);border:1px solid var(--line);border-radius:20px;padding:2px 10px;flex:none}
 a.app.off{opacity:.55}
+/* "What's new" on a tile: a red dot in the top-right corner and a short line under the description. */
+a.app{position:relative}
+a.app .dot{position:absolute;top:9px;right:9px;width:12px;height:12px;border-radius:50%;background:#e0352b;box-shadow:0 0 0 2px var(--card)}
+a.app span.new{display:block;margin-top:3px;font-size:13px;font-weight:600;color:light-dark(#b3261e,#ff8a80)}
+.testnote{font-size:13px;color:var(--mute);background:light-dark(#fff6e0,#2a2312);border:1px dashed var(--gold);border-radius:12px;padding:10px 12px;margin:0 0 6px}
+.testnote button{font:600 13px system-ui,sans-serif;background:none;border:0;color:var(--ink);text-decoration:underline;padding:4px 2px}
 .empty{color:var(--mute);margin:4px}
 .moved{background:light-dark(#e8f0ff,#16213a);border:1px solid var(--navy);border-radius:14px;padding:14px;margin:0 0 6px;font-size:15px}
 .moved a.b{display:inline-flex;align-items:center;text-decoration:none;margin-top:12px}
@@ -75,11 +81,36 @@ a.app .go{margin-left:auto;font-size:26px;color:var(--gold);flex:none}
     </div>
     <small id="notifMsg" role="status"></small>
   </div>
+  <div class="testnote" id="testnote" hidden><b>Test hub:</b> the red dots and lines are made up, to show the look. Tapping a tile clears its dot on this phone. <button type="button" id="dotsAgain">Show the dots again</button></div>
   <h2>Apps</h2>
   <div class="apps" id="apps"><p class="empty">Loading apps…</p></div>
   <div class="tip">Open each app once with signal so it also works offline.</div>
   <p class="non" id="non" hidden>Notifications are on for this phone. <button type="button" id="nonTest">Send me a test</button> <span id="nonMsg" role="status"></span></p>
 </main>
+<script>
+/* What's new on each tile (notification dots). Each notice has an id and a short line. A tile shows a red dot
+   and the line until this phone opens that app; the phone then remembers the id it has seen (localStorage
+   "hub-seen:<app name>"), so the dot clears on this phone only. A new id brings the dot back.
+   TEST ONLY: the notices below are made up and show only on test.borealpd.com. Nothing is read from
+   Airtable or the Boreal server. Later, real notices would come from a read-only path on api.borealpd.com
+   (Crew Schedule: when a manager last pressed "Update employee view"; Trailer Supplies: lists waiting, tech team only). */
+window.HUB_NOTICES=(function(){
+  const test=/^test\.borealpd\.com$/i.test(location.hostname); // made-up notices on the test hub only
+  const SAMPLE_NOTICES_TEST_ONLY={
+    'Crew Schedule':{id:'sample-schedule-2026-12-23',line:'New schedule posted Dec 23'},
+    'Trailer Supplies':{id:'sample-trailers-2',line:'2 lists to fill'}
+  };
+  const notices=test?SAMPLE_NOTICES_TEST_ONLY:{};
+  const K=n=>'hub-seen:'+n;
+  const seen=n=>{try{return localStorage.getItem(K(n))}catch(e){return null}};
+  return {
+    test,
+    get(name){const n=notices[name];return n&&n.id!==seen(name)?n:null},
+    markSeen(name){const n=notices[name];if(n)try{localStorage.setItem(K(name),n.id)}catch(e){}},
+    reset(){for(const name in notices)try{localStorage.removeItem(K(name))}catch(e){}}
+  };
+})();
+</script>
 <script>
 /* The app list comes from apps.json. Only apps with "ready": true show.
    Add ?all to the address to also see the ones that are not ready yet (greyed out). */
@@ -100,10 +131,24 @@ function draw(list){
     const icon=a.icon?esc(a.icon):'icon-192.png';
     // On the old hub, "oldUrl" opens the app's old address, where its Move button carries saved entries to the new one.
     const url=oldHub&&a.oldUrl?a.oldUrl:a.url;
-    return '<a class="app'+(ok?'':' off')+'" href="'+esc(url)+'"><img src="'+icon+'" alt=""><div><b>'+esc(a.name)+'</b><span>'+esc(a.about)+'</span></div>'+(ok?'<span class="go">›</span>':'<span class="soon">Not ready</span>')+'</a>';
+    const n=ok?HUB_NOTICES.get(a.name):null;
+    return '<a class="app'+(ok?'':' off')+'" href="'+esc(url)+'"'+(n?' data-notice="'+esc(a.name)+'"':'')+'>'+(n?'<i class="dot" aria-label="New"></i>':'')+'<img src="'+icon+'" alt=""><div><b>'+esc(a.name)+'</b><span>'+esc(a.about)+'</span>'+(n?'<span class="new">'+esc(n.line)+'</span>':'')+'</div>'+(ok?'<span class="go">›</span>':'<span class="soon">Not ready</span>')+'</a>';
   }).join('');
 }
-fetch('apps.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>draw(d.apps)).catch(()=>{
+let lastList=null;
+// Opening an app from its tile clears that tile's dot on this phone.
+document.getElementById('apps').addEventListener('click',e=>{
+  const t=e.target.closest('a[data-notice]');if(!t)return;
+  HUB_NOTICES.markSeen(t.dataset.notice);t.removeAttribute('data-notice');
+  t.querySelectorAll('.dot,.new').forEach(x=>x.remove());
+});
+if(HUB_NOTICES.test){
+  document.getElementById('testnote').hidden=false;
+  document.getElementById('dotsAgain').onclick=()=>{HUB_NOTICES.reset();if(lastList)draw(lastList)};
+}
+// Back from an app (page kept in memory): redraw so cleared dots stay cleared.
+addEventListener('pageshow',e=>{if(e.persisted&&lastList)draw(lastList)});
+fetch('apps.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{lastList=d.apps;draw(d.apps)}).catch(()=>{
   document.getElementById('apps').innerHTML='<p class="empty">Could not load the app list. Open this page once with signal.</p>';
 });
 }
