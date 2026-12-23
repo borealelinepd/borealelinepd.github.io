@@ -175,10 +175,15 @@ if(HUB_NOTICES.on){
   document.getElementById('dotsAgain').onclick=()=>{HUB_NOTICES.reset();if(lastList)draw(lastList)};
 }
 // The notices arrive after the list: redraw when they do, and look again each time the hub comes back on screen.
-addEventListener('hubnotices',()=>{if(lastList)draw(lastList)});
+addEventListener('hubnotices',()=>{if(lastList)draw(lastList);badge()});
+// The same count on the hub's own icon (taskbar or home screen) where the hub is installed from Chrome or Edge.
+// It updates while the hub is open and stays on the icon when it's closed.
+function badge(){if(!HUB_NOTICES.on||!('setAppBadge' in navigator))return;const n=document.querySelectorAll('#apps .dot').length;(n?navigator.setAppBadge(n):navigator.clearAppBadge()).catch(()=>{})}
+document.getElementById('apps').addEventListener('click',()=>setTimeout(badge,0));
 HUB_NOTICES.load();
 addEventListener('borealsignin',e=>{if(e.detail)HUB_NOTICES.load()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')HUB_NOTICES.load()});
+setInterval(()=>HUB_NOTICES.load(),120000);
 // Back from an app (page kept in memory): redraw so cleared dots stay cleared.
 addEventListener('pageshow',e=>{if(e.persisted&&lastList)draw(lastList)});
 fetch('apps.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{lastList=d.apps;draw(d.apps)}).catch(()=>{
