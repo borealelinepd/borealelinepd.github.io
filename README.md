@@ -36,7 +36,7 @@ use from the old icon). Remove `"oldHub": true` once no one needs it there.
 | White Board | whiteboard.borealpd.com (Worker whiteboard, branch cloudflare). The old address (borealelinepd.github.io/whiteboard) only shows a "moved" page since Dec 23 2026 | Whiteboard |
 | XO Notes | whiteboard.borealpd.com/notes.html (a page of White Board; shows each person only the jobs they may see) | Whiteboard |
 | QC Review | whiteboard.borealpd.com/qc.html (a page of White Board) | Whiteboard |
-| Runs | borealpd.com/runs.html (a page of the hub, managers only: `"managers": true` in apps.json). Runs per month and year from signed-off BHA QCs, read from api.borealpd.com/runs/totals (Run Totals table in the BHA QC base, counted nightly by the Airtable automation "Count signed-off QCs") | this repo, boreal-api |
+| Runs | borealpd.com/runs.html (a page of the hub, managers and supervisors only: `"managers": true` in apps.json). Runs per month and year from signed-off BHA QCs, read from api.borealpd.com/runs/totals (Run Totals table in the BHA QC base, counted nightly by the Airtable automation "Count signed-off QCs") | this repo, boreal-api |
 
 ## Sign-in (live Dec 19 2026)
 - `signin/` is the one sign-in page for every borealpd.com app. Apps send people here with `?back=<their address>`.
