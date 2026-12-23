@@ -93,12 +93,12 @@ a.app .go{margin-left:auto;font-size:26px;color:var(--gold);flex:none}
    "hub-seen:<app name>"), so the dot clears on this phone only. A new id brings the dot back.
    TEST ONLY: the notices below are made up and show only on test.borealpd.com. Nothing is read from
    Airtable or the Boreal server. Later, real notices would come from a read-only path on api.borealpd.com
-   (Crew Schedule: when a manager last pressed "Update employee view"; Trailer Supplies: lists waiting, tech team only). */
+   (Crew Schedule: when a manager last pressed "Update employee view"; Trailer Supplies: lists new since this phone last opened the app, tech team only). */
 window.HUB_NOTICES=(function(){
   const test=/^test\.borealpd\.com$/i.test(location.hostname); // made-up notices on the test hub only
   const SAMPLE_NOTICES_TEST_ONLY={
     'Crew Schedule':{id:'sample-schedule-2026-12-23',line:'New schedule posted Dec 23'},
-    'Trailer Supplies':{id:'sample-trailers-2',line:'2 lists to fill'}
+    'Trailer Supplies':{id:'sample-trailers-2',line:'2 new lists'}
   };
   const notices=test?SAMPLE_NOTICES_TEST_ONLY:{};
   const K=n=>'hub-seen:'+n;
