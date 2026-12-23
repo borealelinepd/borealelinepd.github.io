@@ -30,6 +30,12 @@ a.app b{display:block;font-size:18px}
 a.app span{color:var(--mute);font-size:14px}
 a.app .soon{margin-left:auto;font-size:12px;font-weight:600;color:var(--mute);border:1px solid var(--line);border-radius:20px;padding:2px 10px;flex:none}
 a.app.off{opacity:.55}
+/* "What's new" on a tile: a red dot in the top-right corner and a short line under the description. */
+a.app{position:relative}
+a.app .dot{position:absolute;top:9px;right:9px;width:12px;height:12px;border-radius:50%;background:#e0352b;box-shadow:0 0 0 2px var(--card)}
+a.app span.new{display:block;margin-top:3px;font-size:13px;font-weight:600;color:light-dark(#b3261e,#ff8a80)}
+.testnote{font-size:13px;color:var(--mute);background:light-dark(#fff6e0,#2a2312);border:1px dashed var(--gold);border-radius:12px;padding:10px 12px;margin:0 0 6px}
+.testnote button{font:600 13px system-ui,sans-serif;background:none;border:0;color:var(--ink);text-decoration:underline;padding:4px 2px}
 .empty{color:var(--mute);margin:4px}
 .moved{background:light-dark(#e8f0ff,#16213a);border:1px solid var(--navy);border-radius:14px;padding:14px;margin:0 0 6px;font-size:15px}
 .moved a.b{display:inline-flex;align-items:center;text-decoration:none;margin-top:12px}
@@ -75,11 +81,65 @@ a.app .go{margin-left:auto;font-size:26px;color:var(--gold);flex:none}
     </div>
     <small id="notifMsg" role="status"></small>
   </div>
+  <div class="testnote" id="testnote" hidden><b>Test hub:</b> the red dots come from real Crew Schedule and Trailer Supplies data (read only). Tapping a tile clears its dot on this phone. <button type="button" id="dotsAgain">Show the dots again</button></div>
   <h2>Apps</h2>
   <div class="apps" id="apps"><p class="empty">Loading apps…</p></div>
   <div class="tip">Open each app once with signal so it also works offline.</div>
   <p class="non" id="non" hidden>Notifications are on for this phone. <button type="button" id="nonTest">Send me a test</button> <span id="nonMsg" role="status"></span></p>
 </main>
+<script>
+/* What's new on each tile (notification dots). A tile shows a red dot and a short line until this phone opens that app
+   from its tile; the phone then remembers what it has seen (localStorage "hub-seen:<app name>"), so the dot clears on
+   this phone only, and comes back when something newer arrives. Nothing is written anywhere; both reads need the sign-in.
+     Crew Schedule     crew.borealpd.com/api/news: when managers last pressed "Update employee view" (schedule or crew
+                       change). Shown for 14 days after it was sent, until this phone opens Crew Schedule.
+     Trailer Supplies  api.borealpd.com/hub/notices: lists waiting to be filled, for the tech team only (after the supervisor
+                       sends a list on; shop lists right away). The dot counts the lists newer than this phone last opened it.
+   Live on borealpd.com and its test copies (Ira, Dec 23 2026); not on the old GitHub Pages address. */
+window.HUB_NOTICES=(function(){
+  const on=/(^|\.)borealpd\.com$/i.test(location.hostname); // borealpd.com, test. and hub-test.; not the old github.io hub
+  const testHub=/^(test|hub-test)\.borealpd\.com$/i.test(location.hostname); // yellow note + "Show the dots again" on test copies only
+  const CREW_NEWS='https://crew.borealpd.com/api/news', HUB_API='https://api.borealpd.com/hub/notices';
+  const SHOW_DAYS=14, K=n=>'hub-seen:'+n;
+  const seen=n=>{try{return localStorage.getItem(K(n))||''}catch(e){return ''}};
+  const remember=(n,v)=>{try{localStorage.setItem(K(n),v)}catch(e){}};
+  const mon=t=>new Intl.DateTimeFormat('en-US',{timeZone:'America/Edmonton',month:'short',day:'numeric'}).format(new Date(t));
+  const ymd=d=>{const x=new Date(d+'T12:00:00Z');return isNaN(x)?'':new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'short',day:'numeric'}).format(x)};
+  let crew=null, lists=null; // what the servers said
+  const get=json=>fetch(json,{credentials:'include',cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+  function crewNotice(){
+    if(!crew)return null;
+    const s=Date.parse(crew.schedAt)||0, c=Date.parse(crew.ccAt)||0, t=Math.max(s,c);
+    if(!t||Date.now()-t>SHOW_DAYS*864e5)return null;
+    const id=new Date(t).toISOString();
+    if(seen('Crew Schedule')===id)return null;
+    const line=c>=s?(crew.ccDate?'New crew change for '+ymd(crew.ccDate):'New crew change posted '+mon(c)):'New schedule posted '+mon(s);
+    return {id,line};
+  }
+  function trailerNotice(){
+    if(!lists||!lists.length)return null;
+    const since=Date.parse(seen('Trailer Supplies'))||0;
+    const fresh=lists.filter(l=>(Date.parse(l.at)||0)>since);
+    if(!fresh.length)return null;
+    return {id:lists[0].at,line:fresh.length===1?'1 new list':fresh.length+' new lists'};
+  }
+  const api={
+    on, testHub,
+    get(name){return name==='Crew Schedule'?crewNotice():name==='Trailer Supplies'?trailerNotice():null},
+    markSeen(name){const n=api.get(name);if(n)remember(name,n.id)},
+    reset(){['Crew Schedule','Trailer Supplies'].forEach(n=>{try{localStorage.removeItem(K(n))}catch(e){}})},
+    load(){
+      if(!on)return Promise.resolve();
+      return Promise.all([get(CREW_NEWS),get(HUB_API)]).then(([c,h])=>{
+        crew=c&&c.ok?c:null;
+        lists=h&&h.ok&&h.trailer&&Array.isArray(h.trailer.lists)?h.trailer.lists:null;
+        dispatchEvent(new Event('hubnotices'));
+      });
+    }
+  };
+  return api;
+})();
+</script>
 <script>
 /* The app list comes from apps.json. Only apps with "ready": true show.
    Add ?all to the address to also see the ones that are not ready yet (greyed out). */
@@ -100,10 +160,34 @@ function draw(list){
     const icon=a.icon?esc(a.icon):'icon-192.png';
     // On the old hub, "oldUrl" opens the app's old address, where its Move button carries saved entries to the new one.
     const url=oldHub&&a.oldUrl?a.oldUrl:a.url;
-    return '<a class="app'+(ok?'':' off')+'" href="'+esc(url)+'"><img src="'+icon+'" alt=""><div><b>'+esc(a.name)+'</b><span>'+esc(a.about)+'</span></div>'+(ok?'<span class="go">›</span>':'<span class="soon">Not ready</span>')+'</a>';
+    const n=ok?HUB_NOTICES.get(a.name):null;
+    return '<a class="app'+(ok?'':' off')+'" href="'+esc(url)+'"'+(n?' data-notice="'+esc(a.name)+'"':'')+'>'+(n?'<i class="dot" aria-label="New"></i>':'')+'<img src="'+icon+'" alt=""><div><b>'+esc(a.name)+'</b><span>'+esc(a.about)+'</span>'+(n?'<span class="new">'+esc(n.line)+'</span>':'')+'</div>'+(ok?'<span class="go">›</span>':'<span class="soon">Not ready</span>')+'</a>';
   }).join('');
 }
-fetch('apps.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>draw(d.apps)).catch(()=>{
+let lastList=null;
+// Opening an app from its tile clears that tile's dot on this phone.
+document.getElementById('apps').addEventListener('click',e=>{
+  const t=e.target.closest('a[data-notice]');if(!t)return;
+  HUB_NOTICES.markSeen(t.dataset.notice);t.removeAttribute('data-notice');
+  t.querySelectorAll('.dot,.new').forEach(x=>x.remove());
+});
+if(HUB_NOTICES.testHub){
+  document.getElementById('testnote').hidden=false;
+  document.getElementById('dotsAgain').onclick=()=>{HUB_NOTICES.reset();if(lastList)draw(lastList)};
+}
+// The notices arrive after the list: redraw when they do, and look again each time the hub comes back on screen.
+addEventListener('hubnotices',()=>{if(lastList)draw(lastList);badge()});
+// The same count on the hub's own icon (taskbar or home screen) where the hub is installed from Chrome or Edge.
+// It updates while the hub is open and stays on the icon when it's closed.
+function badge(){if(!HUB_NOTICES.on||!('setAppBadge' in navigator))return;const n=document.querySelectorAll('#apps .dot').length;(n?navigator.setAppBadge(n):navigator.clearAppBadge()).catch(()=>{})}
+document.getElementById('apps').addEventListener('click',()=>setTimeout(badge,0));
+HUB_NOTICES.load();
+addEventListener('borealsignin',e=>{if(e.detail)HUB_NOTICES.load()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')HUB_NOTICES.load()});
+setInterval(()=>HUB_NOTICES.load(),120000);
+// Back from an app (page kept in memory): redraw so cleared dots stay cleared.
+addEventListener('pageshow',e=>{if(e.persisted&&lastList)draw(lastList)});
+fetch('apps.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{lastList=d.apps;draw(d.apps)}).catch(()=>{
   document.getElementById('apps').innerHTML='<p class="empty">Could not load the app list. Open this page once with signal.</p>';
 });
 }
